@@ -6,10 +6,28 @@ Local Supabase project for the DBC Picks rewrite. Requires Docker.
 npm ci            # at the repo root, installs the pinned Supabase CLI
 npm run db:start  # API on http://127.0.0.1:54321, Postgres on 54322, Studio on 54323
 npm run db:reset  # reapply migrations
+npm run db:test   # pgTAP tests in supabase/tests/database
 npm run db:stop
 ```
 
 - `migrations/`: schema, row-level security, and game-logic functions. Add one with `npx supabase migration new <name>`.
+- `tests/database/`: pgTAP database tests.
+- `templates/`: sign-in email.
+
+## Access rules
+
+Browsers only read tables and change data through `security definer` functions. New tables and functions are closed to `anon` and `authenticated` by default. For each new table, enable row-level security, add a `select` policy, and `grant select ... to authenticated`. For each new callable function, `grant execute ... to authenticated`. Put internal helpers in the `private` schema.
+
+To make the first site admin, run this in the SQL editor:
+
+```sql
+update public.profiles set is_site_admin = true
+where id = (select id from auth.users where email = 'you@example.com');
+```
+
+## Sign-in
+
+Email links work locally through Mailpit at http://127.0.0.1:54324. Google sign-in is off locally until you enable `auth.external.google` in `config.jsonc` and set its client ID and secret. On a hosted project, enable Google in the dashboard, add the site URL to the redirect allow list, and copy `templates/sign_in.html` into the Confirm signup and Magic Link email templates.
 - `functions/`: Edge Functions for race sync and email.
 - `functions/_shared/`: shared Edge Function code, including the race data provider interface.
 

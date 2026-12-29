@@ -7,7 +7,8 @@
     "app:build": "npm --prefix app run build",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
-    "db:reset": "supabase db reset"
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db"
   },
   "devDependencies": {
     "supabase": "^3.8.0"

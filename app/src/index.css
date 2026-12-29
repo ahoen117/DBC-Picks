@@ -1,0 +1,114 @@
+/* Phone-first: base styles target small screens; wider layouts build on them. */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #c2410c;
+  --topbar: #111827;
+  --tap: 44px;
+  --gap: 16px;
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f19;
+    --surface: #161c2b;
+    --text: #f3f4f6;
+    --muted: #b6bcc8;
+    --border: #2a3245;
+    --accent: #fb923c;
+    --topbar: #0f1420;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  font-size: 16px;
+  min-height: var(--tap);
+}
+
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  background: var(--topbar);
+  color: #fff;
+  padding: calc(12px + env(safe-area-inset-top)) var(--gap) 12px;
+}
+
+.topbar h1 {
+  font-size: 1.125rem;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  align-content: start;
+  gap: var(--gap);
+  padding: var(--gap);
+  padding-bottom: calc(var(--gap) + env(safe-area-inset-bottom));
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  padding: var(--gap);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card h2 {
+  font-size: 1.125rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card .status {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .content {
+    max-width: 720px;
+    margin-inline: auto;
+    padding-top: 32px;
+  }
+}

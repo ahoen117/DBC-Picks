@@ -25,6 +25,14 @@ update public.profiles set is_site_admin = true
 where id = (select id from auth.users where email = 'you@example.com');
 ```
 
+## Game engine
+
+Drafting, turns, scoring, and rescoring live in `migrations/20261229000400_engine.sql`, commissioner actions in `...0500_commissioner.sql`, and site admin controls in `...0600_site_admin.sql`.
+
+- `engine_tick()` advances every active league season and is meant to run every minute.
+- `record_race_results(race_id, results)` stores results and scores every league.
+- To simulate a season, call `engine_set_clock(time)` as `service_role` or `postgres`, then `engine_set_clock(null)` to return to real time.
+
 ## Sign-in
 
 Email links work locally through Mailpit at http://127.0.0.1:54324. Google sign-in is off locally until you enable `auth.external.google` in `config.jsonc` and set its client ID and secret. On a hosted project, enable Google in the dashboard, add the site URL to the redirect allow list, and copy `templates/sign_in.html` into the Confirm signup and Magic Link email templates.

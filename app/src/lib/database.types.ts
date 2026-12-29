@@ -92,6 +92,13 @@ export type Database = {
             referencedColumns: ["id", "league_id"];
           },
           {
+            foreignKeyName: "draft_turns_league_race_id_league_id_fkey";
+            columns: ["league_race_id", "league_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "league_id"];
+          },
+          {
             foreignKeyName: "draft_turns_member_id_league_id_fkey";
             columns: ["member_id", "league_id"];
             isOneToOne: false;
@@ -266,6 +273,7 @@ export type Database = {
           locked_at: string | null;
           locks_at_override: string | null;
           opened_at: string | null;
+          order_is_manual: boolean;
           race_id: string;
           scored_at: string | null;
           scored_results_version: number | null;
@@ -283,6 +291,7 @@ export type Database = {
           locked_at?: string | null;
           locks_at_override?: string | null;
           opened_at?: string | null;
+          order_is_manual?: boolean;
           race_id: string;
           scored_at?: string | null;
           scored_results_version?: number | null;
@@ -299,6 +308,7 @@ export type Database = {
           locked_at?: string | null;
           locks_at_override?: string | null;
           opened_at?: string | null;
+          order_is_manual?: boolean;
           race_id?: string;
           scored_at?: string | null;
           scored_results_version?: number | null;
@@ -613,6 +623,13 @@ export type Database = {
             referencedColumns: ["id", "league_id"];
           },
           {
+            foreignKeyName: "picks_league_race_id_league_id_fkey";
+            columns: ["league_race_id", "league_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "league_id"];
+          },
+          {
             foreignKeyName: "picks_league_race_id_league_season_id_fkey";
             columns: ["league_race_id", "league_season_id"];
             isOneToOne: false;
@@ -620,11 +637,25 @@ export type Database = {
             referencedColumns: ["id", "league_season_id"];
           },
           {
+            foreignKeyName: "picks_league_race_id_league_season_id_fkey";
+            columns: ["league_race_id", "league_season_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "league_season_id"];
+          },
+          {
             foreignKeyName: "picks_league_race_id_segment_id_fkey";
             columns: ["league_race_id", "segment_id"];
             isOneToOne: false;
             referencedRelation: "league_races";
             referencedColumns: ["id", "segment_id"];
+          },
+          {
+            foreignKeyName: "picks_league_race_id_segment_id_fkey";
+            columns: ["league_race_id", "segment_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "segment_id"];
           },
           {
             foreignKeyName: "picks_member_id_league_id_fkey";
@@ -677,6 +708,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "league_races";
             referencedColumns: ["id", "league_season_id"];
+          },
+          {
+            foreignKeyName: "point_adjustments_league_race_id_league_season_id_fkey";
+            columns: ["league_race_id", "league_season_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "league_season_id"];
           },
           {
             foreignKeyName: "point_adjustments_league_season_id_league_id_fkey";
@@ -973,11 +1011,25 @@ export type Database = {
             referencedColumns: ["id", "league_id"];
           },
           {
+            foreignKeyName: "scores_league_race_id_league_id_fkey";
+            columns: ["league_race_id", "league_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "league_id"];
+          },
+          {
             foreignKeyName: "scores_league_race_id_league_season_id_fkey";
             columns: ["league_race_id", "league_season_id"];
             isOneToOne: false;
             referencedRelation: "league_races";
             referencedColumns: ["id", "league_season_id"];
+          },
+          {
+            foreignKeyName: "scores_league_race_id_league_season_id_fkey";
+            columns: ["league_race_id", "league_season_id"];
+            isOneToOne: false;
+            referencedRelation: "league_schedule";
+            referencedColumns: ["league_race_id", "league_season_id"];
           },
           {
             foreignKeyName: "scores_member_id_league_id_fkey";
@@ -1055,6 +1107,51 @@ export type Database = {
       };
     };
     Views: {
+      league_schedule: {
+        Row: {
+          draft_opens_at: string | null;
+          is_enabled: boolean;
+          kind: string;
+          league_id: string;
+          league_race_id: string;
+          league_season_id: string;
+          locked_at: string | null;
+          locks_at: string | null;
+          locks_at_override: string | null;
+          opened_at: string | null;
+          order_is_manual: boolean;
+          race_date: string;
+          race_id: string;
+          race_name: string;
+          race_status: string;
+          results_finalized_at: string | null;
+          round_number: number | null;
+          scored_at: string | null;
+          segment_id: string;
+          segment_name: string;
+          sequence: number;
+          starts_at: string | null;
+          status: string;
+          track: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "league_races_league_season_id_league_id_fkey";
+            columns: ["league_season_id", "league_id"];
+            isOneToOne: false;
+            referencedRelation: "league_seasons";
+            referencedColumns: ["id", "league_id"];
+          },
+          {
+            foreignKeyName: "league_races_segment_id_league_season_id_fkey";
+            columns: ["segment_id", "league_season_id"];
+            isOneToOne: false;
+            referencedRelation: "segments";
+            referencedColumns: ["id", "league_season_id"];
+          },
+        ];
+      };
       standings: {
         Row: {
           adjustment_points: number;
@@ -1109,6 +1206,43 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      add_point_adjustment: {
+        Args: {
+          p_league_race_id?: string;
+          p_league_season_id: string;
+          p_member_id: string;
+          p_points: number;
+          p_reason: string;
+        };
+        Returns: {
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          league_id: string;
+          league_race_id: string | null;
+          league_season_id: string;
+          member_id: string;
+          points: number;
+          reason: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "point_adjustments";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_list_league_seasons: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          league_id: string;
+          league_name: string;
+          league_season_id: string;
+          season_id: string;
+          status: string;
+          year: number;
+        }[];
+      };
       admin_list_leagues: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1130,6 +1264,34 @@ export type Database = {
           is_site_admin: boolean;
         }[];
       };
+      admin_reorder_races: {
+        Args: { p_race_ids: string[]; p_season_id: string };
+        Returns: {
+          created_at: string;
+          id: string;
+          is_playoff: boolean;
+          kind: string;
+          name: string;
+          race_date: string;
+          results_finalized_at: string | null;
+          results_locked: boolean;
+          results_version: number;
+          round_number: number | null;
+          schedule_locked: boolean;
+          season_id: string;
+          sequence: number;
+          starts_at: string | null;
+          status: string;
+          track: string | null;
+          updated_at: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "races";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       admin_set_can_create_leagues: {
         Args: { p_allowed: boolean; p_user_id: string };
         Returns: {
@@ -1144,6 +1306,178 @@ export type Database = {
         SetofOptions: {
           from: "*";
           to: "profiles";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_set_league_season_status: {
+        Args: { p_league_season_id: string; p_status: string };
+        Returns: {
+          created_at: string;
+          extra_rules: NonNullable<Json>;
+          id: string;
+          league_id: string;
+          return_driver_if_not_raced: boolean;
+          season_id: string;
+          status: string;
+          turn_limit_minutes: number;
+          updated_at: string;
+          winner_bonus: number;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "league_seasons";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_set_race_entry: {
+        Args: { p_driver_id: string; p_is_eligible: boolean; p_race_id: string };
+        Returns: {
+          car_number: string | null;
+          driver_id: string;
+          is_eligible: boolean;
+          race_id: string;
+          source: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "race_entries";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_set_race_results: { Args: { p_race_id: string; p_results: Json }; Returns: Json };
+      admin_unlock_race_results: {
+        Args: { p_race_id: string };
+        Returns: {
+          created_at: string;
+          id: string;
+          is_playoff: boolean;
+          kind: string;
+          name: string;
+          race_date: string;
+          results_finalized_at: string | null;
+          results_locked: boolean;
+          results_version: number;
+          round_number: number | null;
+          schedule_locked: boolean;
+          season_id: string;
+          sequence: number;
+          starts_at: string | null;
+          status: string;
+          track: string | null;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "races";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_upsert_driver: {
+        Args: {
+          p_car_number?: string;
+          p_driver_id?: string;
+          p_full_name: string;
+          p_is_active?: boolean;
+          p_short_name?: string;
+          p_team?: string;
+        };
+        Returns: {
+          car_number: string | null;
+          created_at: string;
+          full_name: string;
+          id: string;
+          is_active: boolean;
+          short_name: string | null;
+          team: string | null;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "drivers";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_upsert_race: {
+        Args: {
+          p_is_playoff?: boolean;
+          p_kind?: string;
+          p_name: string;
+          p_race_date: string;
+          p_race_id?: string;
+          p_round_number?: number;
+          p_schedule_locked?: boolean;
+          p_season_id: string;
+          p_sequence: number;
+          p_starts_at?: string;
+          p_status?: string;
+          p_track?: string;
+        };
+        Returns: {
+          created_at: string;
+          id: string;
+          is_playoff: boolean;
+          kind: string;
+          name: string;
+          race_date: string;
+          results_finalized_at: string | null;
+          results_locked: boolean;
+          results_version: number;
+          round_number: number | null;
+          schedule_locked: boolean;
+          season_id: string;
+          sequence: number;
+          starts_at: string | null;
+          status: string;
+          track: string | null;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "races";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      admin_upsert_season: {
+        Args: { p_name?: string; p_year: number };
+        Returns: {
+          created_at: string;
+          id: string;
+          name: string;
+          year: number;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "seasons";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      commissioner_set_pick: {
+        Args: { p_driver_id?: string; p_league_race_id: string; p_member_id: string };
+        Returns: {
+          driver_id: string;
+          driver_returned: boolean;
+          driver_returned_reason: string | null;
+          id: string;
+          league_id: string;
+          league_race_id: string;
+          league_season_id: string;
+          member_id: string;
+          picked_at: string;
+          picked_by: string | null;
+          segment_id: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "picks";
           isOneToOne: true;
           isSetofReturn: false;
         };
@@ -1200,6 +1534,28 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      engine_set_clock: { Args: { p_now: string }; Returns: string };
+      engine_tick: { Args: { p_now?: string }; Returns: Json };
+      get_available_drivers: {
+        Args: { p_league_race_id: string; p_member_id?: string };
+        Returns: {
+          car_number: string | null;
+          created_at: string;
+          full_name: string;
+          id: string;
+          is_active: boolean;
+          short_name: string | null;
+          team: string | null;
+          updated_at: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "drivers";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      get_game_time: { Args: Record<PropertyKey, never>; Returns: string };
       get_invite: {
         Args: { p_token: string };
         Returns: {
@@ -1210,7 +1566,40 @@ export type Database = {
           role: string;
         }[];
       };
+      get_pick_order: { Args: { p_league_race_id: string }; Returns: string[] };
+      open_draft: {
+        Args: { p_league_race_id: string };
+        Returns: {
+          draft_opens_at: string | null;
+          id: string;
+          is_enabled: boolean;
+          league_id: string;
+          league_season_id: string;
+          locked_at: string | null;
+          locks_at_override: string | null;
+          opened_at: string | null;
+          order_is_manual: boolean;
+          race_id: string;
+          scored_at: string | null;
+          scored_results_version: number | null;
+          season_id: string;
+          segment_id: string;
+          status: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "league_races";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      randomize_initial_pick_order: { Args: { p_league_season_id: string }; Returns: string[] };
+      record_race_results: {
+        Args: { p_now?: string; p_race_id: string; p_results: Json; p_source?: string };
+        Returns: Json;
+      };
       remove_member: { Args: { p_member_id: string }; Returns: undefined };
+      remove_point_adjustment: { Args: { p_adjustment_id: string }; Returns: undefined };
       rename_league: {
         Args: { p_league_id: string; p_name: string };
         Returns: {
@@ -1246,7 +1635,118 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      rescore_league_race: { Args: { p_league_race_id: string }; Returns: undefined };
+      reset_league_race: {
+        Args: { p_league_race_id: string };
+        Returns: {
+          draft_opens_at: string | null;
+          id: string;
+          is_enabled: boolean;
+          league_id: string;
+          league_season_id: string;
+          locked_at: string | null;
+          locks_at_override: string | null;
+          opened_at: string | null;
+          order_is_manual: boolean;
+          race_id: string;
+          scored_at: string | null;
+          scored_results_version: number | null;
+          season_id: string;
+          segment_id: string;
+          status: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "league_races";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       revoke_invite: { Args: { p_invite_id: string }; Returns: undefined };
+      score_league_race: {
+        Args: { p_league_race_id: string; p_now?: string; p_open_next?: boolean };
+        Returns: undefined;
+      };
+      score_race: { Args: { p_now?: string; p_race_id: string }; Returns: Json };
+      set_draft_timing: {
+        Args: { p_draft_opens_at?: string; p_league_race_id: string; p_locks_at_override?: string };
+        Returns: {
+          draft_opens_at: string | null;
+          id: string;
+          is_enabled: boolean;
+          league_id: string;
+          league_season_id: string;
+          locked_at: string | null;
+          locks_at_override: string | null;
+          opened_at: string | null;
+          order_is_manual: boolean;
+          race_id: string;
+          scored_at: string | null;
+          scored_results_version: number | null;
+          season_id: string;
+          segment_id: string;
+          status: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "league_races";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_driver_returned: {
+        Args: { p_pick_id: string; p_reason?: string; p_returned: boolean };
+        Returns: {
+          driver_id: string;
+          driver_returned: boolean;
+          driver_returned_reason: string | null;
+          id: string;
+          league_id: string;
+          league_race_id: string;
+          league_season_id: string;
+          member_id: string;
+          picked_at: string;
+          picked_by: string | null;
+          segment_id: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "picks";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_initial_pick_order: {
+        Args: { p_league_season_id: string; p_member_ids: string[] };
+        Returns: undefined;
+      };
+      set_league_race_enabled: {
+        Args: { p_enabled: boolean; p_league_race_id: string };
+        Returns: {
+          draft_opens_at: string | null;
+          id: string;
+          is_enabled: boolean;
+          league_id: string;
+          league_season_id: string;
+          locked_at: string | null;
+          locks_at_override: string | null;
+          opened_at: string | null;
+          order_is_manual: boolean;
+          race_id: string;
+          scored_at: string | null;
+          scored_results_version: number | null;
+          season_id: string;
+          segment_id: string;
+          status: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "league_races";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       set_member_role: {
         Args: { p_member_id: string; p_role: string };
         Returns: {
@@ -1262,6 +1762,82 @@ export type Database = {
         SetofOptions: {
           from: "*";
           to: "members";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_pick_order: {
+        Args: { p_league_race_id: string; p_member_ids: string[] };
+        Returns: undefined;
+      };
+      set_season_member: {
+        Args: { p_league_season_id: string; p_member_id: string; p_playing: boolean };
+        Returns: undefined;
+      };
+      set_segments: {
+        Args: { p_league_season_id: string; p_segments: Json };
+        Returns: {
+          id: string;
+          league_id: string;
+          league_season_id: string;
+          name: string;
+          position: number;
+          start_race_id: string | null;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "segments";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      submit_pick: {
+        Args: { p_driver_id: string; p_league_race_id: string };
+        Returns: {
+          driver_id: string;
+          driver_returned: boolean;
+          driver_returned_reason: string | null;
+          id: string;
+          league_id: string;
+          league_race_id: string;
+          league_season_id: string;
+          member_id: string;
+          picked_at: string;
+          picked_by: string | null;
+          segment_id: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "picks";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      sync_league_races: { Args: { p_season_id: string }; Returns: number };
+      update_league_rules: {
+        Args: {
+          p_extra_rules?: Json;
+          p_league_season_id: string;
+          p_return_driver_if_not_raced?: boolean;
+          p_turn_limit_minutes?: number;
+          p_winner_bonus?: number;
+        };
+        Returns: {
+          created_at: string;
+          extra_rules: NonNullable<Json>;
+          id: string;
+          league_id: string;
+          return_driver_if_not_raced: boolean;
+          season_id: string;
+          status: string;
+          turn_limit_minutes: number;
+          updated_at: string;
+          winner_bonus: number;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "league_seasons";
           isOneToOne: true;
           isSetofReturn: false;
         };

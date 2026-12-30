@@ -8,7 +8,9 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "history:import": "python3 scripts/history/import_history.py",
+    "history:test": "python3 -m unittest discover -s scripts/history -v"
   },
   "devDependencies": {
     "supabase": "^3.8.0"

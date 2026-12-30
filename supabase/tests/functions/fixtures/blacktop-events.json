@@ -1,0 +1,162 @@
+{
+ "data": [
+  {
+   "sportId": "nascar",
+   "id": "e1",
+   "name": "Clash",
+   "dateStart": "2027-02-13",
+   "dateEnd": "2027-02-13",
+   "status": "scheduled",
+   "location": {
+    "id": "l1",
+    "name": "Bowman Gray Stadium",
+    "city": null,
+    "country": {}
+   },
+   "schedule": [
+    {
+     "id": "s1q",
+     "name": "Qualifying",
+     "type": "qualifying",
+     "status": "scheduled",
+     "startTime": null,
+     "endTime": null
+    },
+    {
+     "id": "s1",
+     "name": "Race",
+     "type": "race",
+     "status": "scheduled",
+     "startTime": "2027-02-14T01:00:00.000Z",
+     "endTime": null
+    }
+   ]
+  },
+  {
+   "sportId": "nascar",
+   "id": "e2",
+   "name": "Duel 1 at Daytona",
+   "dateStart": "2027-02-18",
+   "dateEnd": "2027-02-18",
+   "status": "scheduled",
+   "location": {
+    "id": "l2",
+    "name": "Daytona International Speedway",
+    "city": null,
+    "country": {}
+   },
+   "schedule": [
+    {
+     "id": "s2q",
+     "name": "Qualifying",
+     "type": "qualifying",
+     "status": "scheduled",
+     "startTime": null,
+     "endTime": null
+    }
+   ]
+  },
+  {
+   "sportId": "nascar",
+   "id": "e3",
+   "name": "Daytona 500",
+   "dateStart": "2027-02-19",
+   "dateEnd": "2027-02-21",
+   "status": "completed",
+   "location": {
+    "id": "l3",
+    "name": "Daytona International Speedway",
+    "city": null,
+    "country": {}
+   },
+   "schedule": [
+    {
+     "id": "s3q",
+     "name": "Qualifying",
+     "type": "qualifying",
+     "status": "completed",
+     "startTime": null,
+     "endTime": null
+    },
+    {
+     "id": "s3",
+     "name": "Race",
+     "type": "race",
+     "status": "completed",
+     "startTime": "2027-02-21T19:30:00.000Z",
+     "endTime": null
+    }
+   ]
+  },
+  {
+   "sportId": "nascar",
+   "id": "e4",
+   "name": "NASCAR Cup Series All-Star Race",
+   "dateStart": "2027-05-22",
+   "dateEnd": "2027-05-23",
+   "status": "scheduled",
+   "location": {
+    "id": "l4",
+    "name": "North Wilkesboro Speedway",
+    "city": null,
+    "country": {}
+   },
+   "schedule": [
+    {
+     "id": "s4q",
+     "name": "Qualifying",
+     "type": "qualifying",
+     "status": "scheduled",
+     "startTime": null,
+     "endTime": null
+    },
+    {
+     "id": "s4",
+     "name": "Race",
+     "type": "race",
+     "status": "scheduled",
+     "startTime": null,
+     "endTime": null
+    }
+   ]
+  },
+  {
+   "sportId": "nascar",
+   "id": "e5",
+   "name": "All-Star Open",
+   "dateStart": "2027-05-23",
+   "dateEnd": "2027-05-23",
+   "status": "scheduled",
+   "location": {
+    "id": "l5",
+    "name": "North Wilkesboro Speedway",
+    "city": null,
+    "country": {}
+   },
+   "schedule": [
+    {
+     "id": "s5q",
+     "name": "Qualifying",
+     "type": "qualifying",
+     "status": "scheduled",
+     "startTime": null,
+     "endTime": null
+    },
+    {
+     "id": "s5",
+     "name": "Race",
+     "type": "race",
+     "status": "scheduled",
+     "startTime": "2027-05-23T21:00:00.000Z",
+     "endTime": null
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "page": 1,
+  "limit": 50,
+  "total": 5,
+  "totalPages": 1
+ }
+}

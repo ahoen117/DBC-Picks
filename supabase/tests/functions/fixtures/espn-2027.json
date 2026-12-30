@@ -1,0 +1,1044 @@
+{
+ "events": [
+  {
+   "id": "202702130043",
+   "date": "2027-02-14T01:00Z",
+   "name": "Wheatley Vodka Clash",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202702130043",
+     "date": "2027-02-14T01:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202702180044",
+   "date": "2027-02-19T00:00Z",
+   "name": "Duel #1",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202702180044",
+     "date": "2027-02-19T00:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202702180045",
+   "date": "2027-02-19T01:00Z",
+   "name": "Duel #2",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202702180045",
+     "date": "2027-02-19T01:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202702210001",
+   "date": "2027-02-21T19:30Z",
+   "name": "Daytona 500",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202702210001",
+     "date": "2027-02-21T19:30Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202702280025",
+   "date": "2027-02-28T05:00Z",
+   "name": "NASCAR Cup Series at Atlanta",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202702280025",
+     "date": "2027-02-28T05:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202703073998",
+   "date": "2027-03-07T05:00Z",
+   "name": "NASCAR Cup Series at Circuit of the Americas",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202703073998",
+     "date": "2027-03-07T05:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202703140023",
+   "date": "2027-03-14T05:00Z",
+   "name": "NASCAR Cup Series at Phoenix",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202703140023",
+     "date": "2027-03-14T05:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202703210028",
+   "date": "2027-03-21T04:00Z",
+   "name": "NASCAR Cup Series at Las Vegas",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202703210028",
+     "date": "2027-03-21T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202704040030",
+   "date": "2027-04-04T04:00Z",
+   "name": "NASCAR Cup Series at Darlington",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202704040030",
+     "date": "2027-04-04T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202704110031",
+   "date": "2027-04-11T04:00Z",
+   "name": "NASCAR Cup Series at Bristol",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202704110031",
+     "date": "2027-04-11T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202704180015",
+   "date": "2027-04-18T04:00Z",
+   "name": "NASCAR Cup Series at Martinsville",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202704180015",
+     "date": "2027-04-18T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202704250022",
+   "date": "2027-04-25T04:00Z",
+   "name": "NASCAR Cup Series at Talladega",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202704250022",
+     "date": "2027-04-25T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202705020054",
+   "date": "2027-05-02T04:00Z",
+   "name": "NASCAR Cup Series at Texas",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202705020054",
+     "date": "2027-05-02T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202705090757",
+   "date": "2027-05-09T04:00Z",
+   "name": "NASCAR Cup Series at Kansas",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202705090757",
+     "date": "2027-05-09T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202705160004",
+   "date": "2027-05-16T04:00Z",
+   "name": "NASCAR Cup Series at Dover",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202705160004",
+     "date": "2027-05-16T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202705230027",
+   "date": "2027-05-23T04:00Z",
+   "name": "NASCAR Cup Series All Star Race",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202705230027",
+     "date": "2027-05-23T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202705300003",
+   "date": "2027-05-30T04:00Z",
+   "name": "NASCAR Cup Series at Charlotte",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202705300003",
+     "date": "2027-05-30T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202706064001",
+   "date": "2027-06-06T04:00Z",
+   "name": "NASCAR Cup Series at Nashville",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202706064001",
+     "date": "2027-06-06T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202706130011",
+   "date": "2027-06-13T04:00Z",
+   "name": "NASCAR Cup Series at Pocono",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202706130011",
+     "date": "2027-06-13T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202706200014",
+   "date": "2027-06-20T04:00Z",
+   "name": "NASCAR Cup Series at Michigan",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202706200014",
+     "date": "2027-06-20T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202706270038",
+   "date": "2027-06-27T04:00Z",
+   "name": "NASCAR Cup Series at Chicago",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202706270038",
+     "date": "2027-06-27T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202707040746",
+   "date": "2027-07-04T04:00Z",
+   "name": "NASCAR Cup Series at Iowa",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202707040746",
+     "date": "2027-07-04T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202707110008",
+   "date": "2027-07-11T04:00Z",
+   "name": "NASCAR Cup Series at Sonoma",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202707110008",
+     "date": "2027-07-11T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202707180029",
+   "date": "2027-07-18T04:00Z",
+   "name": "NASCAR Cup Series at Atlanta",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202707180029",
+     "date": "2027-07-18T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202707250012",
+   "date": "2027-07-25T04:00Z",
+   "name": "NASCAR Cup Series at Indianapolis",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202707250012",
+     "date": "2027-07-25T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202708014266",
+   "date": "2027-08-01T04:00Z",
+   "name": "NASCAR Cup Series at San Diego",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202708014266",
+     "date": "2027-08-01T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202708140016",
+   "date": "2027-08-14T04:00Z",
+   "name": "NASCAR Cup Series at Bristol",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202708140016",
+     "date": "2027-08-14T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202708224249",
+   "date": "2027-08-22T04:00Z",
+   "name": "NASCAR Cup Series at World Wide Technology Raceway",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202708224249",
+     "date": "2027-08-22T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202708280009",
+   "date": "2027-08-28T04:00Z",
+   "name": "NASCAR Cup Series at Daytona",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202708280009",
+     "date": "2027-08-28T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202709053891",
+   "date": "2027-09-05T04:00Z",
+   "name": "NASCAR Cup Series at Darlington",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202709053891",
+     "date": "2027-09-05T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202709110018",
+   "date": "2027-09-11T04:00Z",
+   "name": "NASCAR Cup Series at Richmond",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202709110018",
+     "date": "2027-09-11T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202709190013",
+   "date": "2027-09-19T04:00Z",
+   "name": "NASCAR Cup Series at Watkins Glen",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202709190013",
+     "date": "2027-09-19T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202709260010",
+   "date": "2027-09-26T04:00Z",
+   "name": "NASCAR Cup Series at New Hampshire",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202709260010",
+     "date": "2027-09-26T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202710030039",
+   "date": "2027-10-03T04:00Z",
+   "name": "NASCAR Cup Series at Kansas",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202710030039",
+     "date": "2027-10-03T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202710100787",
+   "date": "2027-10-10T04:00Z",
+   "name": "NASCAR Cup Series at Las Vegas",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202710100787",
+     "date": "2027-10-10T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202710170021",
+   "date": "2027-10-17T04:00Z",
+   "name": "NASCAR Cup Series at Charlotte",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202710170021",
+     "date": "2027-10-17T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202710240053",
+   "date": "2027-10-24T04:00Z",
+   "name": "NASCAR Cup Series at Phoenix",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202710240053",
+     "date": "2027-10-24T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202710310041",
+   "date": "2027-10-31T04:00Z",
+   "name": "NASCAR Cup Series at Talladega",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202710310041",
+     "date": "2027-10-31T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202711070020",
+   "date": "2027-11-07T04:00Z",
+   "name": "NASCAR Cup Series at Martinsville",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202711070020",
+     "date": "2027-11-07T04:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "202711140042",
+   "date": "2027-11-14T05:00Z",
+   "name": "NASCAR Cup Series at Miami",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "id": "202711140042",
+     "date": "2027-11-14T05:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

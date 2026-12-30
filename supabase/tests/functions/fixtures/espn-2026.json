@@ -1,0 +1,1008 @@
+{
+ "events": [
+  {
+   "id": "202602120044",
+   "date": "2026-02-13T00:00Z",
+   "name": "Duel #1",
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true
+    }
+   },
+   "competitions": [
+    {
+     "id": "202602120044",
+     "date": "2026-02-13T00:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true
+      }
+     },
+     "competitors": [
+      {
+       "id": "4319",
+       "order": 1,
+       "athlete": {
+        "fullName": "Joey Logano"
+       }
+      },
+      {
+       "id": "4531",
+       "order": 2,
+       "athlete": {
+        "fullName": "Ryan Blaney"
+       }
+      },
+      {
+       "id": "4332",
+       "order": 3,
+       "athlete": {
+        "fullName": "Austin Dillon"
+       }
+      },
+      {
+       "id": "626",
+       "order": 4,
+       "athlete": {
+        "fullName": "Brad Keselowski"
+       }
+      },
+      {
+       "id": "4612",
+       "order": 5,
+       "athlete": {
+        "fullName": "John Hunter Nemechek"
+       }
+      },
+      {
+       "id": "5772",
+       "order": 6,
+       "athlete": {
+        "fullName": "Shane van Gisbergen"
+       }
+      },
+      {
+       "id": "4645",
+       "order": 7,
+       "athlete": {
+        "fullName": "Daniel Suarez"
+       }
+      },
+      {
+       "id": "248",
+       "order": 8,
+       "athlete": {
+        "fullName": "Casey Mears"
+       }
+      },
+      {
+       "id": "4585",
+       "order": 9,
+       "athlete": {
+        "fullName": "Ryan Preece"
+       }
+      },
+      {
+       "id": "4555",
+       "order": 10,
+       "athlete": {
+        "fullName": "Alex Bowman"
+       }
+      },
+      {
+       "id": "4634",
+       "order": 11,
+       "athlete": {
+        "fullName": "Cole Custer"
+       }
+      },
+      {
+       "id": "4768",
+       "order": 12,
+       "athlete": {
+        "fullName": "Noah Gragson"
+       }
+      },
+      {
+       "id": "4534",
+       "order": 13,
+       "athlete": {
+        "fullName": "Bubba Wallace"
+       }
+      },
+      {
+       "id": "5670",
+       "order": 14,
+       "athlete": {
+        "fullName": "Corey Heim"
+       }
+      },
+      {
+       "id": "227",
+       "order": 15,
+       "athlete": {
+        "fullName": "Jimmie Johnson"
+       }
+      },
+      {
+       "id": "5602",
+       "order": 16,
+       "athlete": {
+        "fullName": "Chandler Smith"
+       }
+      },
+      {
+       "id": "4658",
+       "order": 17,
+       "athlete": {
+        "fullName": "Cody Ware"
+       }
+      },
+      {
+       "id": "580",
+       "order": 18,
+       "athlete": {
+        "fullName": "Kyle Busch"
+       }
+      },
+      {
+       "id": "4615",
+       "order": 19,
+       "athlete": {
+        "fullName": "Corey LaJoie"
+       }
+      },
+      {
+       "id": "805",
+       "order": 20,
+       "athlete": {
+        "fullName": "AJ Allmendinger"
+       }
+      },
+      {
+       "id": "4495",
+       "order": 21,
+       "athlete": {
+        "fullName": "Ross Chastain"
+       }
+      },
+      {
+       "id": "4721",
+       "order": 22,
+       "athlete": {
+        "fullName": "William Byron"
+       }
+      },
+      {
+       "id": "4480",
+       "order": 23,
+       "athlete": {
+        "fullName": "Chris Buescher"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "202602120045",
+   "date": "2026-02-13T01:45Z",
+   "name": "Duel #2",
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true
+    }
+   },
+   "competitions": [
+    {
+     "id": "202602120045",
+     "date": "2026-02-13T01:45Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true
+      }
+     },
+     "competitors": [
+      {
+       "id": "4574",
+       "order": 1,
+       "athlete": {
+        "fullName": "Chase Elliott"
+       }
+      },
+      {
+       "id": "5610",
+       "order": 2,
+       "athlete": {
+        "fullName": "Carson Hocevar"
+       }
+      },
+      {
+       "id": "4539",
+       "order": 3,
+       "athlete": {
+        "fullName": "Kyle Larson"
+       }
+      },
+      {
+       "id": "4729",
+       "order": 4,
+       "athlete": {
+        "fullName": "Michael McDowell"
+       }
+      },
+      {
+       "id": "4700",
+       "order": 5,
+       "athlete": {
+        "fullName": "Christopher Bell"
+       }
+      },
+      {
+       "id": "4656",
+       "order": 6,
+       "athlete": {
+        "fullName": "Josh Berry"
+       }
+      },
+      {
+       "id": "4351",
+       "order": 7,
+       "athlete": {
+        "fullName": "Ricky Stenhouse Jr."
+       }
+      },
+      {
+       "id": "4782",
+       "order": 8,
+       "athlete": {
+        "fullName": "Todd Gilliland"
+       }
+      },
+      {
+       "id": "5651",
+       "order": 9,
+       "athlete": {
+        "fullName": "Ty Gibbs"
+       }
+      },
+      {
+       "id": "747",
+       "order": 10,
+       "athlete": {
+        "fullName": "Denny Hamlin"
+       }
+      },
+      {
+       "id": "4777",
+       "order": 11,
+       "athlete": {
+        "fullName": "Erik Jones"
+       }
+      },
+      {
+       "id": "4577",
+       "order": 12,
+       "athlete": {
+        "fullName": "Tyler Reddick"
+       }
+      },
+      {
+       "id": "5555",
+       "order": 13,
+       "athlete": {
+        "fullName": "Riley Herbst"
+       }
+      },
+      {
+       "id": "5558",
+       "order": 14,
+       "athlete": {
+        "fullName": "Zane Smith"
+       }
+      },
+      {
+       "id": "5801",
+       "order": 15,
+       "athlete": {
+        "fullName": "Connor Zilisch"
+       }
+      },
+      {
+       "id": "4511",
+       "order": 16,
+       "athlete": {
+        "fullName": "Ty Dillon"
+       }
+      },
+      {
+       "id": "4718",
+       "order": 17,
+       "athlete": {
+        "fullName": "Austin Cindric"
+       }
+      },
+      {
+       "id": "5588",
+       "order": 18,
+       "athlete": {
+        "fullName": "Anthony Alfredo"
+       }
+      },
+      {
+       "id": "4457",
+       "order": 19,
+       "athlete": {
+        "fullName": "B.J. McLeod"
+       }
+      },
+      {
+       "id": "4773",
+       "order": 20,
+       "athlete": {
+        "fullName": "Chase Briscoe"
+       }
+      },
+      {
+       "id": "731",
+       "order": 21,
+       "athlete": {
+        "fullName": "Justin Allgaier"
+       }
+      },
+      {
+       "id": "669",
+       "order": 22,
+       "athlete": {
+        "fullName": "J.J. Yeley"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "202602150001",
+   "date": "2026-02-15T18:30Z",
+   "name": "Daytona 500",
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true
+    }
+   },
+   "competitions": [
+    {
+     "id": "202602150001",
+     "date": "2026-02-15T18:30Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true
+      }
+     },
+     "competitors": [
+      {
+       "id": "669",
+       "athlete": {
+        "fullName": "J.J. Yeley"
+       }
+      },
+      {
+       "id": "4615",
+       "athlete": {
+        "fullName": "Corey LaJoie"
+       }
+      },
+      {
+       "id": "5588",
+       "athlete": {
+        "fullName": "Anthony Alfredo"
+       }
+      },
+      {
+       "id": "5602",
+       "athlete": {
+        "fullName": "Chandler Smith"
+       }
+      },
+      {
+       "id": "4577",
+       "order": 1,
+       "athlete": {
+        "fullName": "Tyler Reddick"
+       }
+      },
+      {
+       "id": "4351",
+       "order": 2,
+       "athlete": {
+        "fullName": "Ricky Stenhouse Jr."
+       }
+      },
+      {
+       "id": "4319",
+       "order": 3,
+       "athlete": {
+        "fullName": "Joey Logano"
+       }
+      },
+      {
+       "id": "4574",
+       "order": 4,
+       "athlete": {
+        "fullName": "Chase Elliott"
+       }
+      },
+      {
+       "id": "626",
+       "order": 5,
+       "athlete": {
+        "fullName": "Brad Keselowski"
+       }
+      },
+      {
+       "id": "5558",
+       "order": 6,
+       "athlete": {
+        "fullName": "Zane Smith"
+       }
+      },
+      {
+       "id": "4480",
+       "order": 7,
+       "athlete": {
+        "fullName": "Chris Buescher"
+       }
+      },
+      {
+       "id": "5555",
+       "order": 8,
+       "athlete": {
+        "fullName": "Riley Herbst"
+       }
+      },
+      {
+       "id": "4656",
+       "order": 9,
+       "athlete": {
+        "fullName": "Josh Berry"
+       }
+      },
+      {
+       "id": "4534",
+       "order": 10,
+       "athlete": {
+        "fullName": "Bubba Wallace"
+       }
+      },
+      {
+       "id": "4768",
+       "order": 11,
+       "athlete": {
+        "fullName": "Noah Gragson"
+       }
+      },
+      {
+       "id": "4721",
+       "order": 12,
+       "athlete": {
+        "fullName": "William Byron"
+       }
+      },
+      {
+       "id": "4645",
+       "order": 13,
+       "athlete": {
+        "fullName": "Daniel Suarez"
+       }
+      },
+      {
+       "id": "4511",
+       "order": 14,
+       "athlete": {
+        "fullName": "Ty Dillon"
+       }
+      },
+      {
+       "id": "580",
+       "order": 15,
+       "athlete": {
+        "fullName": "Kyle Busch"
+       }
+      },
+      {
+       "id": "4539",
+       "order": 16,
+       "athlete": {
+        "fullName": "Kyle Larson"
+       }
+      },
+      {
+       "id": "4658",
+       "order": 17,
+       "athlete": {
+        "fullName": "Cody Ware"
+       }
+      },
+      {
+       "id": "5610",
+       "order": 18,
+       "athlete": {
+        "fullName": "Carson Hocevar"
+       }
+      },
+      {
+       "id": "805",
+       "order": 19,
+       "athlete": {
+        "fullName": "AJ Allmendinger"
+       }
+      },
+      {
+       "id": "4495",
+       "order": 20,
+       "athlete": {
+        "fullName": "Ross Chastain"
+       }
+      },
+      {
+       "id": "4777",
+       "order": 21,
+       "athlete": {
+        "fullName": "Erik Jones"
+       }
+      },
+      {
+       "id": "4729",
+       "order": 22,
+       "athlete": {
+        "fullName": "Michael McDowell"
+       }
+      },
+      {
+       "id": "5651",
+       "order": 23,
+       "athlete": {
+        "fullName": "Ty Gibbs"
+       }
+      },
+      {
+       "id": "4634",
+       "order": 24,
+       "athlete": {
+        "fullName": "Cole Custer"
+       }
+      },
+      {
+       "id": "4585",
+       "order": 25,
+       "athlete": {
+        "fullName": "Ryan Preece"
+       }
+      },
+      {
+       "id": "4612",
+       "order": 26,
+       "athlete": {
+        "fullName": "John Hunter Nemechek"
+       }
+      },
+      {
+       "id": "4531",
+       "order": 27,
+       "athlete": {
+        "fullName": "Ryan Blaney"
+       }
+      },
+      {
+       "id": "5670",
+       "order": 28,
+       "athlete": {
+        "fullName": "Corey Heim"
+       }
+      },
+      {
+       "id": "227",
+       "order": 29,
+       "athlete": {
+        "fullName": "Jimmie Johnson"
+       }
+      },
+      {
+       "id": "5772",
+       "order": 30,
+       "athlete": {
+        "fullName": "Shane van Gisbergen"
+       }
+      },
+      {
+       "id": "747",
+       "order": 31,
+       "athlete": {
+        "fullName": "Denny Hamlin"
+       }
+      },
+      {
+       "id": "248",
+       "order": 32,
+       "athlete": {
+        "fullName": "Casey Mears"
+       }
+      },
+      {
+       "id": "5801",
+       "order": 33,
+       "athlete": {
+        "fullName": "Connor Zilisch"
+       }
+      },
+      {
+       "id": "4718",
+       "order": 34,
+       "athlete": {
+        "fullName": "Austin Cindric"
+       }
+      },
+      {
+       "id": "4700",
+       "order": 35,
+       "athlete": {
+        "fullName": "Christopher Bell"
+       }
+      },
+      {
+       "id": "4773",
+       "order": 36,
+       "athlete": {
+        "fullName": "Chase Briscoe"
+       }
+      },
+      {
+       "id": "4332",
+       "order": 37,
+       "athlete": {
+        "fullName": "Austin Dillon"
+       }
+      },
+      {
+       "id": "731",
+       "order": 38,
+       "athlete": {
+        "fullName": "Justin Allgaier"
+       }
+      },
+      {
+       "id": "4782",
+       "order": 39,
+       "athlete": {
+        "fullName": "Todd Gilliland"
+       }
+      },
+      {
+       "id": "4555",
+       "order": 40,
+       "athlete": {
+        "fullName": "Alex Bowman"
+       }
+      },
+      {
+       "id": "4457",
+       "order": 41,
+       "athlete": {
+        "fullName": "B.J. McLeod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "202602220025",
+   "date": "2026-02-22T20:00Z",
+   "name": "NASCAR Cup Series at Atlanta",
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true
+    }
+   },
+   "competitions": [
+    {
+     "id": "202602220025",
+     "date": "2026-02-22T20:00Z",
+     "timeValid": true,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true
+      }
+     },
+     "competitors": [
+      {
+       "id": "4577",
+       "order": 1,
+       "athlete": {
+        "fullName": "Tyler Reddick"
+       }
+      },
+      {
+       "id": "4773",
+       "order": 2,
+       "athlete": {
+        "fullName": "Chase Briscoe"
+       }
+      },
+      {
+       "id": "4495",
+       "order": 3,
+       "athlete": {
+        "fullName": "Ross Chastain"
+       }
+      },
+      {
+       "id": "5610",
+       "order": 4,
+       "athlete": {
+        "fullName": "Carson Hocevar"
+       }
+      },
+      {
+       "id": "4645",
+       "order": 5,
+       "athlete": {
+        "fullName": "Daniel Suarez"
+       }
+      },
+      {
+       "id": "5772",
+       "order": 6,
+       "athlete": {
+        "fullName": "Shane van Gisbergen"
+       }
+      },
+      {
+       "id": "5558",
+       "order": 7,
+       "athlete": {
+        "fullName": "Zane Smith"
+       }
+      },
+      {
+       "id": "4534",
+       "order": 8,
+       "athlete": {
+        "fullName": "Bubba Wallace"
+       }
+      },
+      {
+       "id": "4585",
+       "order": 9,
+       "athlete": {
+        "fullName": "Ryan Preece"
+       }
+      },
+      {
+       "id": "4531",
+       "order": 10,
+       "athlete": {
+        "fullName": "Ryan Blaney"
+       }
+      },
+      {
+       "id": "4574",
+       "order": 11,
+       "athlete": {
+        "fullName": "Chase Elliott"
+       }
+      },
+      {
+       "id": "805",
+       "order": 12,
+       "athlete": {
+        "fullName": "AJ Allmendinger"
+       }
+      },
+      {
+       "id": "747",
+       "order": 13,
+       "athlete": {
+        "fullName": "Denny Hamlin"
+       }
+      },
+      {
+       "id": "4768",
+       "order": 14,
+       "athlete": {
+        "fullName": "Noah Gragson"
+       }
+      },
+      {
+       "id": "4480",
+       "order": 15,
+       "athlete": {
+        "fullName": "Chris Buescher"
+       }
+      },
+      {
+       "id": "4511",
+       "order": 16,
+       "athlete": {
+        "fullName": "Ty Dillon"
+       }
+      },
+      {
+       "id": "626",
+       "order": 17,
+       "athlete": {
+        "fullName": "Brad Keselowski"
+       }
+      },
+      {
+       "id": "4319",
+       "order": 18,
+       "athlete": {
+        "fullName": "Joey Logano"
+       }
+      },
+      {
+       "id": "4612",
+       "order": 19,
+       "athlete": {
+        "fullName": "John Hunter Nemechek"
+       }
+      },
+      {
+       "id": "4729",
+       "order": 20,
+       "athlete": {
+        "fullName": "Michael McDowell"
+       }
+      },
+      {
+       "id": "4700",
+       "order": 21,
+       "athlete": {
+        "fullName": "Christopher Bell"
+       }
+      },
+      {
+       "id": "4634",
+       "order": 22,
+       "athlete": {
+        "fullName": "Cole Custer"
+       }
+      },
+      {
+       "id": "4555",
+       "order": 23,
+       "athlete": {
+        "fullName": "Alex Bowman"
+       }
+      },
+      {
+       "id": "4777",
+       "order": 24,
+       "athlete": {
+        "fullName": "Erik Jones"
+       }
+      },
+      {
+       "id": "4782",
+       "order": 25,
+       "athlete": {
+        "fullName": "Todd Gilliland"
+       }
+      },
+      {
+       "id": "4718",
+       "order": 26,
+       "athlete": {
+        "fullName": "Austin Cindric"
+       }
+      },
+      {
+       "id": "4658",
+       "order": 27,
+       "athlete": {
+        "fullName": "Cody Ware"
+       }
+      },
+      {
+       "id": "4721",
+       "order": 28,
+       "athlete": {
+        "fullName": "William Byron"
+       }
+      },
+      {
+       "id": "4332",
+       "order": 29,
+       "athlete": {
+        "fullName": "Austin Dillon"
+       }
+      },
+      {
+       "id": "5801",
+       "order": 30,
+       "athlete": {
+        "fullName": "Connor Zilisch"
+       }
+      },
+      {
+       "id": "669",
+       "order": 31,
+       "athlete": {
+        "fullName": "J.J. Yeley"
+       }
+      },
+      {
+       "id": "4539",
+       "order": 32,
+       "athlete": {
+        "fullName": "Kyle Larson"
+       }
+      },
+      {
+       "id": "5555",
+       "order": 33,
+       "athlete": {
+        "fullName": "Riley Herbst"
+       }
+      },
+      {
+       "id": "580",
+       "order": 34,
+       "athlete": {
+        "fullName": "Kyle Busch"
+       }
+      },
+      {
+       "id": "4457",
+       "order": 35,
+       "athlete": {
+        "fullName": "B.J. McLeod"
+       }
+      },
+      {
+       "id": "4351",
+       "order": 36,
+       "athlete": {
+        "fullName": "Ricky Stenhouse Jr."
+       }
+      },
+      {
+       "id": "5651",
+       "order": 37,
+       "athlete": {
+        "fullName": "Ty Gibbs"
+       }
+      },
+      {
+       "id": "4656",
+       "order": 38,
+       "athlete": {
+        "fullName": "Josh Berry"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

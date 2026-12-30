@@ -33,6 +33,17 @@ Drafting, turns, scoring, and rescoring live in `migrations/20261229000400_engin
 - `record_race_results(race_id, results)` stores results and scores every league.
 - To simulate a season, call `engine_set_clock(time)` as `service_role` or `postgres`, then `engine_set_clock(null)` to return to real time.
 
+## Automation
+
+pg_cron runs the engine every minute, syncs the schedule and roster daily, and checks for results every 15 minutes while a race is waiting on them. `functions/race-sync` fetches race data and `functions/send-emails` sends queued emails through Resend. Run the fixture tests with `npm run functions:test` on Node 22.18 or later.
+
+To turn on the Edge Functions, set the secrets listed in `functions/.env.example`, then store the function URL and the same `CRON_SECRET` in Vault:
+
+```sql
+select vault.create_secret('https://<project-ref>.supabase.co/functions/v1', 'functions_url');
+select vault.create_secret('<CRON_SECRET>', 'cron_secret');
+```
+
 ## Sign-in
 
 Email links work locally through Mailpit at http://127.0.0.1:54324. Google sign-in is off locally until you enable `auth.external.google` in `config.jsonc` and set its client ID and secret. On a hosted project, enable Google in the dashboard, add the site URL to the redirect allow list, and copy `templates/sign_in.html` into the Confirm signup and Magic Link email templates.

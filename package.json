@@ -9,7 +9,9 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "functions:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test supabase/tests/functions/*.test.ts"
+    "functions:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test supabase/tests/functions/*.test.ts",
+    "history:import": "python3 scripts/history/import_history.py",
+    "history:test": "python3 -m unittest discover -s scripts/history -v"
   },
   "devDependencies": {
     "supabase": "^3.8.0"

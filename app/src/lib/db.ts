@@ -1,4 +1,3 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database, Json } from './database.types.ts'
 import type { DbClient } from './supabase.ts'
 
@@ -48,17 +47,6 @@ export async function fetchAll<T>(page: (from: number, to: number) => PromiseLik
     rows.push(...batch)
     if (batch.length < size) return rows
   }
-}
-
-// For objects that the automation work adds and that may not exist yet.
-export function untyped(client: DbClient): SupabaseClient {
-  return client as unknown as SupabaseClient
-}
-
-export function isMissing(error: { code?: string; message?: string } | null): boolean {
-  if (!error) return false
-  return ['PGRST205', 'PGRST202', '42P01', '42883'].includes(error.code ?? '') ||
-    /could not find the (table|function)/i.test(error.message ?? '')
 }
 
 export function errorMessage(error: unknown): string {

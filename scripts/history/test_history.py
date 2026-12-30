@@ -261,9 +261,23 @@ select jsonb_build_object(
   'emails', (select count(*) from public.notifications where user_id in ('{admin}', '{player}')),
   'unchanged', (select md5 from before_jobs) = ({snapshot.rstrip(';')})
 );
+-- Claiming a 2026 player enrolls them in the next season.
+insert into public.seasons (year, name) values (2198, 'Next');
+select private.create_league_season('{league}', (select id from public.seasons where year = 2198)) is not null;
+delete from public.league_season_members lsm using public.members m, public.league_seasons ls
+  where m.id = lsm.member_id and ls.id = lsm.league_season_id and m.league_id = '{league}' and m.user_id is null and ls.status = 'active';
+select set_config('request.jwt.claims', '{{"sub":"{player}","role":"authenticated"}}', true) is not null;
+create temp table claim as select token from public.create_invite('{league}',
+  p_claim_member_id => (select id from public.members where league_id = '{league}' and display_name = 'Aaron'));
+select set_config('request.jwt.claims', '{{"sub":"{admin}","role":"authenticated"}}', true) is not null;
+select public.accept_invite((select token from claim)) is not null;
+select jsonb_build_object('enrolled', (select count(*) from public.league_season_members lsm
+  join public.members m on m.id = lsm.member_id join public.league_seasons ls on ls.id = lsm.league_season_id
+  where m.user_id = '{admin}' and ls.status = 'active'));
 rollback;
 """
-        during, after = [json.loads(line) for line in run_sql(sql, DB_URL).splitlines() if line.startswith("{")]
+        during, after, claimed = [json.loads(line) for line in run_sql(sql, DB_URL).splitlines() if line.startswith("{")]
+        self.assertEqual(claimed["enrolled"], 1)
         self.assertEqual(during["pending"], 0)
         self.assertEqual(during["recheck"], 0)
         self.assertTrue(during["schedule"]["skipped"])

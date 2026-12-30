@@ -29,7 +29,7 @@ export function Roster() {
                       <span className="car-badge">{d.car_number ?? '–'}</span>
                       <span className="grow">
                         <strong>{d.full_name}</strong>
-                        <span className="hint block">{[d.short_name, d.team].filter(Boolean).join(' · ')}</span>
+                        {d.team && <span className="hint block">{d.team}</span>}
                         {!d.is_active && <Badge>Inactive</Badge>}
                       </span>
                       <button type="button" aria-label={`Edit ${d.full_name}`} onClick={() => setEditing(editing === d.id ? null : d.id)}>
@@ -105,7 +105,7 @@ function DriverForm({ driver, onSaved }: { driver?: Driver; onSaved: () => void 
       <Field label="Team">
         <input value={team} onChange={(e) => setTeam(e.target.value)} />
       </Field>
-      <Check label="Active on the default roster" checked={active} onChange={setActive} />
+      <Check label="Active on the default roster" hint="Saving keeps these details when the roster syncs." checked={active} onChange={setActive} />
       <Feedback action={action} />
       <button type="submit" className="primary" disabled={action.busy}>
         {driver ? 'Save driver' : 'Add driver'}

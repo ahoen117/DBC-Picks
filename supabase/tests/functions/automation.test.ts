@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { BlacktopProvider } from "../../functions/_shared/blacktop.ts";
-import type { Db } from "../../functions/_shared/db.ts";
+import { type Db, dbFromEnv } from "../../functions/_shared/db.ts";
 import { renderEmail, sendPendingEmails } from "../../functions/_shared/email.ts";
 import { EspnProvider } from "../../functions/_shared/espn.ts";
 import { jobHandler } from "../../functions/_shared/handler.ts";
@@ -213,4 +213,18 @@ test("job handler requires the secret and records failures", async () => {
   const res = await handler(new Request("http://x", { method: "POST", headers: { "x-cron-secret": "s3cret" }, body: "{}" }));
   assert.equal(res.status, 500);
   assert.deepEqual(db.calls.at(-1), ["finish_job_run", { p_id: 7, p_details: {}, p_error: "boom" }]);
+});
+
+test("database calls use the secret key when present and the legacy key otherwise", async () => {
+  const seen: Headers[] = [];
+  const fetcher = fakeFetch((_url, init) => {
+    seen.push(new Headers(init?.headers));
+    return 1;
+  });
+  const url = "http://db.test";
+  await dbFromEnv(envOf({ SUPABASE_URL: url, SUPABASE_SECRET_KEYS: '{"default":"sb_secret_x"}', SUPABASE_SERVICE_ROLE_KEY: "legacy" }), fetcher).rpc("f");
+  await dbFromEnv(envOf({ SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: "legacy" }), fetcher).rpc("f");
+  assert.equal(seen[0].get("apikey"), "sb_secret_x");
+  assert.equal(seen[0].get("authorization"), null);
+  assert.equal(seen[1].get("authorization"), "Bearer legacy");
 });

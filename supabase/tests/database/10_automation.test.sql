@@ -88,6 +88,17 @@ select is((select count(*)::int from race_entries where race_id = pg_temp.race('
 select sync_roster('espn', 2095, pg_temp.drivers('x', 31));
 select is((select count(*)::int from drivers where full_name like 'Racer Number%'), 32, 'drivers match across providers');
 
+select pg_temp.login(3);
+select admin_upsert_driver('Manual Rookie');
+select admin_upsert_driver('Racer Number1', (select id from drivers where full_name = 'Racer Number1'), p_car_number => '77', p_is_active => false);
+select pg_temp.logout();
+select sync_roster('blacktop', 2095, pg_temp.drivers('d', 31));
+select ok(exists (select 1 from race_entries e join drivers d on d.id = e.driver_id where e.race_id = pg_temp.race('b3') and d.full_name = 'Manual Rookie'),
+  'a driver added by an admin joins upcoming races');
+select ok(not exists (select 1 from race_entries e join drivers d on d.id = e.driver_id where e.race_id = pg_temp.race('b3') and d.full_name = 'Racer Number1'),
+  'a driver retired by an admin stays off');
+select is((select car_number from drivers where full_name = 'Racer Number1'), '77', 'admin edits to a driver survive sync');
+
 -- League and emails -------------------------------------------------------------------
 insert into leagues (id, name) values (pg_temp.uid(50), 'Auto');
 insert into members (id, league_id, user_id, display_name, role) values

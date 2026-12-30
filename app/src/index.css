@@ -387,6 +387,12 @@ button.icon {
   gap: 10px;
 }
 
+@media (max-width: 560px) {
+  .form-grid > .field:has(input[type='date'], input[type='datetime-local']) {
+    grid-column: 1 / -1;
+  }
+}
+
 .inline-form,
 .copy {
   display: flex;

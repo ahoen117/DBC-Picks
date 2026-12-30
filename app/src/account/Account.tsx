@@ -35,15 +35,7 @@ export function Account() {
       </Card>
 
       <Card title="Email notifications">
-        <Loaded query={prefs}>
-          {(value) =>
-            value ? (
-              <EmailForm initial={value} />
-            ) : (
-              <p>Email preferences aren't available yet. You'll be able to choose which emails you get here.</p>
-            )
-          }
-        </Loaded>
+        <Loaded query={prefs}>{(value) => <EmailForm initial={value} />}</Loaded>
       </Card>
 
       {memberships.length > 0 && (
@@ -66,19 +58,10 @@ export function Account() {
 function EmailForm({ initial }: { initial: EmailPreferences }) {
   const { client } = useApp()
   const [prefs, setPrefs] = useState(initial)
-  const [unavailable, setUnavailable] = useState(false)
   const action = useAction()
 
-  if (unavailable) return <p>Email preferences can't be changed yet. Check back later.</p>
-
   return (
-    <Form
-      onSubmit={() =>
-        void action.run(async () => {
-          if (!(await saveEmailPreferences(client, prefs))) setUnavailable(true)
-        }, 'Email preferences saved.')
-      }
-    >
+    <Form onSubmit={() => void action.run(() => saveEmailPreferences(client, prefs), 'Email preferences saved.')}>
       <p className="hint">You'll always get an email when it's your turn. Choose the others.</p>
       {emailOptions.map(([key, label, hint]) => (
         <Check key={key} label={label} hint={hint} checked={prefs[key]} onChange={(v) => setPrefs({ ...prefs, [key]: v })} />

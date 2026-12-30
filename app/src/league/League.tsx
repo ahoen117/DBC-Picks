@@ -87,9 +87,9 @@ export function League({ leagueId, path }: { leagueId: string; path: string[] })
                   </Badge>
                 )}
               </div>
-              <label className="season-picker">
-                <span className="sr-only">Season</span>
+              <div className="season-picker">
                 <select
+                  aria-label="Season"
                   value={l.season.id}
                   onChange={(e) => navigate('league', l.league.id, e.target.value, tab)}
                 >
@@ -99,7 +99,7 @@ export function League({ leagueId, path }: { leagueId: string; path: string[] })
                     </option>
                   ))}
                 </select>
-              </label>
+              </div>
             </div>
             <nav className="league-nav" aria-label="League">
               {tabs.map(([id, text, icon]) => (

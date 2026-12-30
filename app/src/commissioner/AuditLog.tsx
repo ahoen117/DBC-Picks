@@ -34,6 +34,7 @@ const labels: Record<string, string> = {
   'pick.driver_returned': 'Changed a returned driver',
   'points.adjusted': 'Adjusted points',
   'points.adjustment_removed': 'Removed a point adjustment',
+  'history.imported': 'Imported season history',
 }
 
 type Details = Record<string, Json | undefined>

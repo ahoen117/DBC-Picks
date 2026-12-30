@@ -144,6 +144,7 @@ export type Database = {
           full_name: string;
           id: string;
           is_active: boolean;
+          roster_locked: boolean;
           short_name: string | null;
           team: string | null;
           updated_at: string;
@@ -155,6 +156,7 @@ export type Database = {
           full_name: string;
           id?: string;
           is_active?: boolean;
+          roster_locked?: boolean;
           short_name?: string | null;
           team?: string | null;
           updated_at?: string;
@@ -165,6 +167,7 @@ export type Database = {
           full_name?: string;
           id?: string;
           is_active?: boolean;
+          roster_locked?: boolean;
           short_name?: string | null;
           team?: string | null;
           updated_at?: string;
@@ -1430,6 +1433,7 @@ export type Database = {
           full_name: string;
           id: string;
           is_active: boolean;
+          roster_locked: boolean;
           short_name: string | null;
           team: string | null;
           updated_at: string;
@@ -1598,6 +1602,7 @@ export type Database = {
           full_name: string;
           id: string;
           is_active: boolean;
+          roster_locked: boolean;
           short_name: string | null;
           team: string | null;
           updated_at: string;

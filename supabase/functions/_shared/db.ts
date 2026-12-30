@@ -5,15 +5,32 @@ export interface Db {
   rpc<T>(name: string, args?: Record<string, unknown>): Promise<T>;
 }
 
+// Prefers the project's secret key and falls back to the legacy service role key.
+function serviceKey(env: Env): string | undefined {
+  const keys = env("SUPABASE_SECRET_KEYS");
+  if (keys) {
+    try {
+      const parsed = JSON.parse(keys) as Record<string, string>;
+      const key = parsed.default ?? Object.values(parsed)[0];
+      if (key) return key;
+    } catch {
+      // Fall through to the legacy key.
+    }
+  }
+  return env("SUPABASE_SERVICE_ROLE_KEY");
+}
+
 export function dbFromEnv(env: Env, fetcher: Fetch = fetch): Db {
   const url = env("SUPABASE_URL");
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set");
+  const key = serviceKey(env);
+  if (!url || !key) throw new Error("SUPABASE_URL and a Supabase secret key must be set");
+  const headers: Record<string, string> = { apikey: key, "Content-Type": "application/json" };
+  if (!key.startsWith("sb_")) headers.Authorization = `Bearer ${key}`;
   return {
     async rpc<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
       const res = await fetcher(`${url}/rest/v1/rpc/${name}`, {
         method: "POST",
-        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(args),
         signal: AbortSignal.timeout(60000),
       });

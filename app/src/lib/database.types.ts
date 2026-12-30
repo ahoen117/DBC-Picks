@@ -171,6 +171,31 @@ export type Database = {
         };
         Relationships: [];
       };
+      email_preferences: {
+        Row: {
+          lock_reminder: boolean;
+          results: boolean;
+          skipped: boolean;
+          turn_expiring: boolean;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          lock_reminder?: boolean;
+          results?: boolean;
+          skipped?: boolean;
+          turn_expiring?: boolean;
+          user_id: string;
+        };
+        Update: {
+          lock_reminder?: boolean;
+          results?: boolean;
+          skipped?: boolean;
+          turn_expiring?: boolean;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       invites: {
         Row: {
           claim_member_id: string | null;
@@ -512,6 +537,7 @@ export type Database = {
       notifications: {
         Row: {
           attempts: number;
+          claimed_at: string | null;
           created_at: string;
           dedupe_key: string;
           id: string;
@@ -527,6 +553,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           attempts?: number;
+          claimed_at?: string | null;
           created_at?: string;
           dedupe_key: string;
           id?: string;
@@ -541,6 +568,7 @@ export type Database = {
         };
         Update: {
           attempts?: number;
+          claimed_at?: string | null;
           created_at?: string;
           dedupe_key?: string;
           id?: string;
@@ -1107,6 +1135,16 @@ export type Database = {
       };
     };
     Views: {
+      job_health: {
+        Row: {
+          job_name: string;
+          last_error: string | null;
+          last_run_at: string;
+          last_status: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       league_schedule: {
         Row: {
           draft_opens_at: string | null;
@@ -1459,6 +1497,17 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      claim_notifications: {
+        Args: { p_limit?: number };
+        Returns: {
+          attempts: number;
+          display_name: string;
+          email: string;
+          id: string;
+          kind: string;
+          payload: Json;
+        }[];
+      };
       commissioner_set_pick: {
         Args: { p_driver_id?: string; p_league_race_id: string; p_member_id: string };
         Returns: {
@@ -1536,6 +1585,11 @@ export type Database = {
       };
       engine_set_clock: { Args: { p_now: string }; Returns: string };
       engine_tick: { Args: { p_now?: string }; Returns: Json };
+      finish_job_run: {
+        Args: { p_details?: Json; p_error?: string; p_id: number };
+        Returns: undefined;
+      };
+      finish_notification: { Args: { p_error?: string; p_id: string }; Returns: undefined };
       get_available_drivers: {
         Args: { p_league_race_id: string; p_member_id?: string };
         Returns: {
@@ -1592,6 +1646,18 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      races_awaiting_results: {
+        Args: { p_mode?: string };
+        Returns: {
+          kind: string;
+          name: string;
+          provider_ids: Json;
+          race_date: string;
+          race_id: string;
+          starts_at: string;
+          year: number;
+        }[];
       };
       randomize_initial_pick_order: { Args: { p_league_season_id: string }; Returns: string[] };
       record_race_results: {
@@ -1717,6 +1783,27 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      set_email_preferences: {
+        Args: {
+          p_lock_reminder: boolean;
+          p_results: boolean;
+          p_skipped: boolean;
+          p_turn_expiring: boolean;
+        };
+        Returns: {
+          lock_reminder: boolean;
+          results: boolean;
+          skipped: boolean;
+          turn_expiring: boolean;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "email_preferences";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       set_initial_pick_order: {
         Args: { p_league_season_id: string; p_member_ids: string[] };
         Returns: undefined;
@@ -1791,6 +1878,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      start_job_run: { Args: { p_details?: Json; p_job_name: string }; Returns: number };
       submit_pick: {
         Args: { p_driver_id: string; p_league_race_id: string };
         Returns: {
@@ -1815,6 +1903,16 @@ export type Database = {
         };
       };
       sync_league_races: { Args: { p_season_id: string }; Returns: number };
+      sync_race_status: {
+        Args: { p_race_id: string; p_starts_at: string; p_status: string };
+        Returns: undefined;
+      };
+      sync_results: {
+        Args: { p_external_id: string; p_provider: string; p_race_id: string; p_results: Json };
+        Returns: Json;
+      };
+      sync_roster: { Args: { p_drivers: Json; p_provider: string; p_year: number }; Returns: Json };
+      sync_schedule: { Args: { p_provider: string; p_races: Json; p_year: number }; Returns: Json };
       update_league_rules: {
         Args: {
           p_extra_rules?: Json;

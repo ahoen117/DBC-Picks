@@ -206,5 +206,75 @@ rollback;
         self.assertEqual(self.tick["errors"], [])
 
 
+class AutomationTests(unittest.TestCase):
+    def test_scheduled_jobs_leave_history_alone(self):
+        data = rebuild()
+        league = str(uuid.uuid4())
+        admin = str(uuid.uuid4())
+        player = str(uuid.uuid4())
+        last = data["races"][-1]
+        snapshot = f"""
+select md5(concat_ws('|',
+  (select jsonb_agg(to_jsonb(s) order by s.league_race_id, s.member_id) from public.scores s where s.league_id = '{league}'),
+  (select jsonb_agg(to_jsonb(p) order by p.id) from public.picks p where p.league_id = '{league}'),
+  (select jsonb_agg(to_jsonb(t) order by t.id) from public.draft_turns t where t.league_id = '{league}'),
+  (select jsonb_agg(to_jsonb(lr) order by lr.id) from public.league_races lr where lr.league_id = '{league}'),
+  (select jsonb_agg(to_jsonb(a) order by a.id) from public.point_adjustments a where a.league_id = '{league}'),
+  (select jsonb_agg(to_jsonb(r) - 'results_locked' - 'schedule_locked' - 'updated_at' order by r.id)
+     from public.races r join public.seasons s on s.id = r.season_id where s.year = 2026)
+));"""
+        sql = f"""
+begin;
+set local client_min_messages = warning;
+{setup_sql()}
+delete from public.notifications;
+insert into auth.users (id, email, aud, role) values
+  ('{admin}', '{admin}@example.test', 'authenticated', 'authenticated'),
+  ('{player}', '{player}@example.test', 'authenticated', 'authenticated');
+update public.profiles set is_site_admin = true where id = '{admin}';
+insert into public.leagues (id, name) values ('{league}', 'History automation');
+insert into public.members (league_id, user_id, display_name, role) values ('{league}', '{player}', 'Dakota', 'commissioner');
+select 1 from ({import_call(league, data, {"members": {}, "replace": False, "reconcile": True}).rstrip(';')}) x;
+create temp table before_jobs as {snapshot}
+-- Even with the locks removed, imported races stay out of the sync.
+update public.races r set results_locked = false, schedule_locked = false
+from public.seasons s where s.id = r.season_id and s.year = 2026;
+select set_config('dbc.now', ('{last['scored_at']}'::timestamptz + interval '1 hour')::text, true) is not null;
+select private.automation_tick();
+select private.dispatch_results_sync();
+select jsonb_build_object(
+  'pending', (select count(*) from public.races_awaiting_results('pending') where year = 2026),
+  'recheck', (select count(*) from public.races_awaiting_results('recheck') where year = 2026),
+  'schedule', public.sync_schedule('espn', 2026, '[{{"external_id":"x1","name":"New","kind":"points","race_date":"2026-02-15"}}]'),
+  'roster', public.sync_roster('espn', 2026, '[{{"external_id":"x1","full_name":"New Driver"}}]'),
+  'results', public.sync_results(
+    (select race_id from public.race_provider_ids where provider = 'legacy-dbc-picks' limit 1), 'espn', 'x1',
+    '[{{"external_id":"x1","full_name":"New Driver","finish_position":1}}]'),
+  'scored', (select coalesce(sum((public.score_race(race_id) ->> 'scored')::int), 0)
+             from public.race_provider_ids where provider = 'legacy-dbc-picks'),
+  'emails', (select count(*) from public.notifications where user_id in ('{admin}', '{player}')),
+  'job', (select status from public.job_runs where job_name = 'engine_tick' order by id desc limit 1)
+);
+select set_config('dbc.now', '', true) = '';
+select private.automation_tick();
+select jsonb_build_object(
+  'emails', (select count(*) from public.notifications where user_id in ('{admin}', '{player}')),
+  'unchanged', (select md5 from before_jobs) = ({snapshot.rstrip(';')})
+);
+rollback;
+"""
+        during, after = [json.loads(line) for line in run_sql(sql, DB_URL).splitlines() if line.startswith("{")]
+        self.assertEqual(during["pending"], 0)
+        self.assertEqual(during["recheck"], 0)
+        self.assertTrue(during["schedule"]["skipped"])
+        self.assertEqual(during["roster"]["drivers"], 0)
+        self.assertTrue(during["results"]["skipped"])
+        self.assertEqual(during["scored"], 0)
+        self.assertEqual(during["emails"], 0)
+        self.assertEqual(during["job"], "succeeded")
+        self.assertEqual(after["emails"], 0)
+        self.assertTrue(after["unchanged"])
+
+
 if __name__ == "__main__":
     unittest.main()

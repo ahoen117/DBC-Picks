@@ -54,8 +54,7 @@ begin
     where d.provider = v_provider and d.external_id = v_item ->> 'key';
     if v_id is null then
       select d.id into v_id from public.drivers d
-      where regexp_replace(lower(d.full_name), '[^a-z0-9]', '', 'g')
-            = regexp_replace(lower(v_item ->> 'full_name'), '[^a-z0-9]', '', 'g')
+      where private.driver_key(d.full_name) = private.driver_key(v_item ->> 'full_name')
         and not exists (select 1 from pg_temp.history_drivers h where h.id = d.id)
         and not exists (select 1 from public.driver_provider_ids x where x.provider = v_provider and x.driver_id = d.id)
       order by d.is_active desc, d.created_at, d.id limit 1;

@@ -1,4 +1,4 @@
-const KEY = 'dbc-picks.invite'
+const KEY = 'stock-car-picks.invite'
 
 // Keeps an invite token from ?invite= across the sign-in redirect.
 export function captureInvite(): string | null {

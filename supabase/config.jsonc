@@ -284,11 +284,11 @@
 
       "template": {
         "confirmation": {
-          "subject": "Sign in to DBC Picks",
+          "subject": "Sign in to Stock Car Picks",
           "content_path": "./supabase/templates/sign_in.html"
         },
         "magic_link": {
-          "subject": "Sign in to DBC Picks",
+          "subject": "Sign in to Stock Car Picks",
           "content_path": "./supabase/templates/sign_in.html"
         }
       },

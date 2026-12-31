@@ -49,7 +49,7 @@ export function Shell({ client, userId, email, invite, onInviteDone }: Props) {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="brand" href={href()}>
-            DBC Picks
+            Stock Car Picks
           </a>
           <nav className="topnav" aria-label="Main">
             <a href={href()} aria-current={!page ? 'page' : undefined}>

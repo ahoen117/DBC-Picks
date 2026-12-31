@@ -28,7 +28,7 @@ function Plain({ children }: { children: ReactNode }) {
     <div className="shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <span className="brand">DBC Picks</span>
+          <span className="brand">Stock Car Picks</span>
         </div>
       </header>
       <main className="content narrow">{children}</main>

@@ -90,7 +90,7 @@ export function renderEmail(n: Notification, siteUrl: string): Email {
   const html = [
     `<p>${escapeHtml(greeting)}</p>`,
     `<p>${escapeHtml(body)}</p>`,
-    siteUrl ? `<p><a href="${escapeHtml(siteUrl)}">Open DBC Picks</a></p>` : "",
+    siteUrl ? `<p><a href="${escapeHtml(siteUrl)}">Open Stock Car Picks</a></p>` : "",
     footer ? `<p style="color:#666;font-size:12px">${footer}</p>` : "",
   ].join("");
   return { subject, text, html };

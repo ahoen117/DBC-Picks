@@ -36,7 +36,7 @@ Supabase's built-in email sender is too limited for real sign-ins, so point Supa
 1. In Supabase, open **Authentication → Emails → SMTP Settings** and turn on custom SMTP.
 2. Use host `smtp.resend.com`, port `465`, username `resend`, and your Resend API key as the password. Use a sender address on your verified domain, such as `picks@example.com`.
 3. Under **Authentication → Rate Limits**, raise the hourly email limit to around 30.
-4. Under **Authentication → Emails → Templates**, replace both **Confirm sign up** and **Magic link** with the contents of `supabase/templates/sign_in.html`, and set the subject to `Sign in to DBC Picks`. This template includes the code that works when the link opens in another browser.
+4. Under **Authentication → Emails → Templates**, replace both **Confirm sign up** and **Magic link** with the contents of `supabase/templates/sign_in.html`, and set the subject to `Sign in to Stock Car Picks`. This template includes the code that works when the link opens in another browser.
 
 Resend's free tier allows 100 emails a day across sign-ins and game emails.
 
@@ -65,7 +65,7 @@ The key stays on the server. When Blacktop fails or returns nothing, the sync us
    RACE_DATA_FALLBACK=espn
    RACE_SYNC_START_YEAR=2027
    RESEND_API_KEY=<your Resend key>
-   EMAIL_FROM="DBC Picks <picks@example.com>"
+   EMAIL_FROM="Stock Car Picks <picks@example.com>"
    SITE_URL=https://picks.example.com
    ```
 

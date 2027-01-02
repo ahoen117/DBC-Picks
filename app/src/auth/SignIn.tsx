@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { supabaseKey, supabaseUrl, type DbClient } from '../lib/supabase.ts'
+import { Check } from '../components/ui.tsx'
+import { readKeepSignedIn, supabaseKey, supabaseUrl, writeKeepSignedIn, type DbClient } from '../lib/supabase.ts'
 
 type Props = {
   client: DbClient
@@ -14,6 +15,7 @@ export function SignIn({ client, initialError, notice }: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(initialError ?? null)
   const [googleEnabled, setGoogleEnabled] = useState<boolean | null>(null)
+  const [keepSignedIn, setKeepSignedIn] = useState(readKeepSignedIn)
 
   useEffect(() => {
     let active = true
@@ -30,9 +32,15 @@ export function SignIn({ client, initialError, notice }: Props) {
 
   const redirectTo = window.location.origin + window.location.pathname
 
+  function rememberChoice(value: boolean) {
+    setKeepSignedIn(value)
+    writeKeepSignedIn(value)
+  }
+
   async function sendLink(event: FormEvent) {
     event.preventDefault()
     const address = email.trim()
+    writeKeepSignedIn(keepSignedIn)
     setBusy(true)
     setError(null)
     const { error } = await client.auth.signInWithOtp({
@@ -47,6 +55,7 @@ export function SignIn({ client, initialError, notice }: Props) {
   async function verifyCode(event: FormEvent) {
     event.preventDefault()
     if (!sentTo) return
+    writeKeepSignedIn(keepSignedIn)
     setBusy(true)
     setError(null)
     const { error } = await client.auth.verifyOtp({ email: sentTo, token: code.trim(), type: 'email' })
@@ -55,6 +64,7 @@ export function SignIn({ client, initialError, notice }: Props) {
   }
 
   async function signInWithGoogle() {
+    writeKeepSignedIn(keepSignedIn)
     setBusy(true)
     setError(null)
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } })
@@ -73,6 +83,13 @@ export function SignIn({ client, initialError, notice }: Props) {
           {error}
         </p>
       )}
+
+      <Check
+        label="Keep me signed in"
+        hint="Leave this off to sign out when this tab closes."
+        checked={keepSignedIn}
+        onChange={rememberChoice}
+      />
 
       {sentTo ? (
         <>

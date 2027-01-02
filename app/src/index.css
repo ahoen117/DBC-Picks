@@ -703,6 +703,33 @@ button.icon {
   line-height: 1.15;
 }
 
+.hero h1.hero-title {
+  margin: 0;
+}
+
+.public-signin {
+  flex: none;
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #fff;
+  border-color: #fff;
+  color: #111827;
+}
+
+.public-signin[aria-current='page'] {
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
 .hero .button:not(.primary) {
   background: rgb(255 255 255 / 0.1);
   border-color: rgb(255 255 255 / 0.3);

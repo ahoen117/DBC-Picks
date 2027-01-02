@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { PublicHome } from './auth/PublicHome.tsx'
 import { SignIn } from './auth/SignIn.tsx'
 import { takeRedirectError, useSession } from './auth/useSession.ts'
 import { Loading } from './components/ui.tsx'
 import { captureInvite } from './lib/invite.ts'
+import { href, navigate, useRoute } from './lib/router.ts'
 import { supabase, type DbClient } from './lib/supabase.ts'
 import { Shell } from './Shell.tsx'
 
@@ -36,9 +38,32 @@ function Plain({ children }: { children: ReactNode }) {
   )
 }
 
+function PublicShell({ children, signIn }: { children: ReactNode; signIn?: boolean }) {
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a className="brand" href={href()}>
+            Stock Car Picks
+          </a>
+          <a className="button public-signin" href={href('signin')} aria-current={signIn ? 'page' : undefined}>
+            Sign in
+          </a>
+        </div>
+      </header>
+      <main className="content narrow">{children}</main>
+    </div>
+  )
+}
+
 function SignedInGate({ client }: { client: DbClient }) {
   const { session, loading } = useSession(client)
   const [invite, setInvite] = useState(initialInvite)
+  const route = useRoute()
+
+  useEffect(() => {
+    if (session && route[0] === 'signin') navigate()
+  }, [session, route])
 
   if (loading) {
     return (
@@ -48,10 +73,12 @@ function SignedInGate({ client }: { client: DbClient }) {
     )
   }
   if (!session) {
+    const notice = invite ? 'Sign in to accept your league invite.' : undefined
+    const showSignIn = route[0] === 'signin' || Boolean(redirectError)
     return (
-      <Plain>
-        <SignIn client={client} initialError={redirectError} notice={invite ? 'Sign in to accept your league invite.' : undefined} />
-      </Plain>
+      <PublicShell signIn={showSignIn}>
+        {showSignIn ? <SignIn client={client} initialError={redirectError} notice={notice} /> : <PublicHome invite={Boolean(invite)} />}
+      </PublicShell>
     )
   }
   return (

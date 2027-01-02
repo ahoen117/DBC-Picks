@@ -16,6 +16,7 @@ export function Grid() {
   const [highlightChoice, setHighlightChoice] = useState<string | null>(null)
   const [search, setSearch] = useState('')
   const [usedOnly, setUsedOnly] = useState(false)
+  const [unusedOnly, setUnusedOnly] = useState(false)
 
   const segment = l.segments.find((s) => s.id === segmentChoice) ?? l.segments.find((s) => s.id === fallback)
   const segmentRaces = l.schedule.filter((r) => r.segment_id === segment?.id && r.is_enabled)
@@ -49,7 +50,13 @@ export function Grid() {
   const players = [...playerIds].sort((a, b) => l.memberName(a).localeCompare(l.memberName(b)))
 
   const drivers = l.drivers
-    .filter((d) => roster.has(d.id) && (!usedOnly || usedDrivers.has(d.id)) && matchesDriver(d, search))
+    .filter(
+      (d) =>
+        roster.has(d.id) &&
+        (!usedOnly || usedDrivers.has(d.id)) &&
+        (!unusedOnly || !usedDrivers.has(d.id)) &&
+        matchesDriver(d, search),
+    )
     .sort((a, b) => driverLabel(a).localeCompare(driverLabel(b)))
 
   if (!segment) {
@@ -95,7 +102,22 @@ export function Grid() {
         <Field label="Find a driver">
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Driver name" />
         </Field>
-        <Check label="Only used drivers" checked={usedOnly} onChange={setUsedOnly} />
+        <Check
+          label="Only used drivers"
+          checked={usedOnly}
+          onChange={(value) => {
+            setUsedOnly(value)
+            if (value) setUnusedOnly(false)
+          }}
+        />
+        <Check
+          label="Only unused drivers"
+          checked={unusedOnly}
+          onChange={(value) => {
+            setUnusedOnly(value)
+            if (value) setUsedOnly(false)
+          }}
+        />
       </div>
       <div className="legend">
         <span>
